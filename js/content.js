@@ -65,6 +65,12 @@ const SELECTED_WORK = [
   },
 ];
 
+// ---------- Preprints I signed but did not lead ----------
+// ORCID leaves out the server of a preprint; this names it in the live list.
+const OTHER_PREPRINTS = {
+  '10.64898/2026.12.22.776043': 'bioRxiv',
+};
+
 // ---------- Tools ----------
 // Public repositories only: a private one would link to a 404.
 const FEATURED_TOOLS = [
@@ -112,6 +118,15 @@ const FEATURED_TOOLS = [
 
 // ---------- News ----------
 const BLOG_POSTS = [
+  {
+    date: '2026-12-24',
+    category: 'Preprint',
+    title: 'How predictable was the early evolution of the SARS-CoV-2 spike?',
+    body: 'A new bioRxiv preprint I took part in, with M. Carmen Marqués as first author, compares 15 spike variants from before Omicron, five of them reconstructed intermediates, across 19 traits: ACE2 binding, stability, viral spread, syncytium formation, serum neutralisation and relative fitness. The traits changed together in five modules and followed the lineage they belonged to, but shared ancestry alone predicted them only weakly.',
+    links: [
+      { url: 'https://doi.org/10.64898/2026.12.22.776043', label: 'Read on bioRxiv', icon: 'fas fa-file-alt' },
+    ],
+  },
   {
     date: '2026-10-18',
     category: 'Paper',
@@ -167,7 +182,7 @@ const CAREER = [
   { type: 'edu', start: 2019.7, end: 2021.5, date: '2019 – 2021', short: 'MSc Bioinformatics', title: 'MSc in Bioinformatics', place: 'University of Valencia', detail: 'Genomics, phylogenetics and computational biology' },
   { type: 'exp', start: 2020.85, end: 2021.45, date: 'Nov 2020 – Jun 2021', short: 'Technician, UV', title: 'Research Technician', place: 'University of Valencia, I2SysBio', detail: 'Bioinformatics analysis of pathogen genomes' },
   { type: 'exp', start: 2021.5, end: null, date: 'Jul 2021 – now', short: 'Technician, CSIC', title: 'Research Technician', place: 'CSIC, I2SysBio (PathoGenOmics Lab)', detail: 'Genomic surveillance, pipelines and open-source tools' },
-  { type: 'edu', start: 2022.0, end: null, date: '2022 – 2026', short: 'PhD', title: 'PhD in Biodiversity & Evolutionary Biology', place: 'University of Valencia', detail: 'Thesis on the evolutionary genomics of M. tuberculosis and SARS-CoV-2 diversity' },
+  { type: 'edu', start: 2022.0, end: null, date: '2022 – now', short: 'PhD', title: 'PhD in Biodiversity & Evolutionary Biology', place: 'University of Valencia', detail: 'Thesis on the evolutionary genomics of M. tuberculosis and SARS-CoV-2 diversity' },
 ];
 
 // ---------- Helices (drag to spin, click a node) ----------
@@ -197,7 +212,7 @@ const HELICES = [
   {
     canvasId: 'dnaEducationExp',
     strandA: [
-      { label: 'PhD', title: 'PhD in Biodiversity & Evolutionary Biology', year: '2022 – 2026', detail: 'University of Valencia' },
+      { label: 'PhD', title: 'PhD in Biodiversity & Evolutionary Biology', year: '2022 – Present', detail: 'University of Valencia' },
       { label: 'MSc', title: 'MSc in Bioinformatics', year: '2019 – 2021', detail: 'University of Valencia' },
       { label: 'BSc', title: 'BSc in Biology', year: '2015 – 2019', detail: 'University of Valencia' },
       { label: 'Thesis', title: 'PhD thesis', detail: 'Evolutionary genomics of pathogen diversity in Mycobacterium tuberculosis and SARS-CoV-2' },

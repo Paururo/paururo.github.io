@@ -184,6 +184,34 @@ function koiHalfWidth(s) {
   return KOI_PROFILE[KOI_PROFILE.length - 1][1];
 }
 
+// Where the text on screen is, line by line, in window pixels: the koi fade
+// behind it and Polar neither sits on it nor flies over it at full colour.
+// Looked up again at most five times a second.
+const textOnScreen = { at: -1e9, boxes: [] };
+function textBoxes() {
+  const t = performance.now();
+  if (t - textOnScreen.at < 200) return textOnScreen.boxes;
+  textOnScreen.at = t;
+  const boxes = textOnScreen.boxes = [];
+  const range = document.createRange();
+  document.querySelectorAll('main > section').forEach(sec => {
+    const s = sec.getBoundingClientRect();
+    if (s.bottom < 0 || s.top > innerHeight) return;
+    const walk = document.createTreeWalker(sec, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.nodeType === 1
+        ? (n.matches('[hidden], [aria-hidden="true"], #bench, .city, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP)
+        : (n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)),
+    });
+    while (walk.nextNode()) {
+      range.selectNodeContents(walk.currentNode);
+      for (const r of range.getClientRects()) if (r.width && r.bottom > 0 && r.top < innerHeight) boxes.push(r);
+    }
+  });
+  return boxes;
+}
+const overText = (left, top, right, bottom) => textBoxes().some(r => r.left < right && r.right > left && r.top < bottom && r.bottom > top);
+const BEHIND_TEXT = 0.3;                     // how much of a koi, or of a base, is left behind text
+
 function initKoiPond() {
   const canvas = document.getElementById('bioCanvas');
   if (!canvas) return;
@@ -744,6 +772,13 @@ function initKoiPond() {
   }
   const dot = (x, y) => ctx.fillRect(Math.round(x / ap) * P, Math.round(y / ap) * P, P, P);
 
+  // fade a koi or a base in and out as it goes behind text; with motion off, at once
+  function fadeBehindText(o, left, top, right, bottom) {
+    const want = overText(left, top, right, bottom) ? BEHIND_TEXT : 1;
+    o.dim = o.dim === undefined || animSpeed === 0 ? want : o.dim + (want - o.dim) * 0.12;
+    return o.dim;
+  }
+
   function draw() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -759,7 +794,12 @@ function initKoiPond() {
     // in a show the farther koi go first, so the nearer ones swim over them
     const order = show ? koi.slice().sort((a, b) => (a.depth || 0) - (b.depth || 0)) : koi;
     order.forEach(q => {
-      ctx.globalAlpha = (show || q.extra ? pal.stage : pal.body) * q.alpha;
+      let dim = 1;
+      if (!show && !q.extra) {
+        const xs = q.joints.map(j => j.x), ys = q.joints.map(j => j.y);
+        dim = fadeBehindText(q, Math.min(...xs) - 6, Math.min(...ys) - 6, Math.max(...xs) + 6, Math.max(...ys) + 6);
+      }
+      ctx.globalAlpha = (show || q.extra ? pal.stage : pal.body) * q.alpha * dim;
       if (pal.dark) { ctx.shadowColor = pal.colors[q.base].hex; ctx.shadowBlur = 6 * dpr; }
       ctx.drawImage(q.cv, q.ox * P, q.oy * P, q.B * P, q.B * P);
     });
@@ -767,7 +807,7 @@ function initKoiPond() {
     // the bases floating on the water, bobbing; eaten ones shrink into a mouth
     food.forEach(p => {
       const fade = Math.min(1, p.age / 15, (2400 - p.age) / 120);
-      ctx.globalAlpha = pal.food * fade;
+      ctx.globalAlpha = pal.food * fade * (show ? 1 : fadeBehindText(p, p.x - 6, p.y - 8, p.x + 6, p.y + 8));
       const gx = Math.round(p.x / ap), gy = Math.round(p.y / ap + Math.sin(p.age * 0.05 + p.seed) * 0.6);
       if (p.eat > 0.45) {
         ctx.fillStyle = cssVar('--' + KOI_TOKEN[p.base] + '-ink');

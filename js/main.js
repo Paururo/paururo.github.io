@@ -62,7 +62,7 @@ function animateNumber(elementId, target, format = n => n.toLocaleString('en-US'
 // the ones after it, Polar among them
 const PAGE_PARTS = [
   'injectSvgDefs', 'fillSprites', 'renderSelectedWork', 'renderFeaturedTools',
-  'renderBlogPosts', 'renderCareerChromosome', 'renderTopicTree',
+  'renderBlogPosts', 'initFolds', 'renderCareerChromosome', 'renderTopicTree',
   'initNavigation', 'initDarkMode', 'initSpeedControl', 'initExpandableCards',
   'initKoiPond', 'initPondControls', 'initBench', 'initLetterCup',
   'initCoconut', 'initPolar', 'initHelices', 'initGenomeRuler', 'scatterBugs',
@@ -328,13 +328,16 @@ function initExpandableCards() {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(open ? 'Expand' : 'Collapse', open ? 'Collapse' : 'Expand'));
     });
+    // on a phone the education helix starts folded: the career stops above say the same
+    if (card.querySelector('#dnaEducationExp') && window.matchMedia('(max-width: 640px)').matches) btn.click();
   });
 }
 
 // ==================== SELECTED WORK ====================
 const PUB_ROLES = Object.fromEntries(SELECTED_WORK.map(w => [w.doi.toLowerCase(), w.role]));
 const PUB_PATHOGEN = Object.fromEntries(SELECTED_WORK.map(w => [w.doi.toLowerCase(), w.pathogen]));
-const PREPRINT_SERVERS = Object.fromEntries(SELECTED_WORK.filter(w => w.server).map(w => [w.doi.toLowerCase(), w.server]));
+const PREPRINT_SERVERS = Object.fromEntries([...Object.entries(OTHER_PREPRINTS), ...SELECTED_WORK.filter(w => w.server).map(w => [w.doi, w.server])]
+  .map(([doi, server]) => [doi.toLowerCase(), server]));
 const pubRole = (doi) => (doi ? PUB_ROLES[doi.toLowerCase()] || null : null);
 const preprintServer = (doi) => (doi && PREPRINT_SERVERS[doi.toLowerCase()]) || '';
 
@@ -353,7 +356,7 @@ function renderSelectedWork() {
         <div>
           <p class="entry-venue">${w.venue}</p>
           <h4>${w.title}</h4>
-          <p class="entry-summary">${w.summary}</p>
+          <p class="entry-summary" data-fold>${w.summary}</p>
           <div class="chips">${links}</div>
         </div>
         <span class="stamp">${w.role}</span>
@@ -453,26 +456,73 @@ async function fetchToolDownloads() {
 // ==================== NEWS ====================
 const NEWS_COLORS = { Paper: ['var(--sage)', 'var(--sage-ink)'], Preprint: ['var(--blue)', 'var(--blue-ink)'], Update: ['var(--ochre)', 'var(--ochre-ink)'] };
 
+const NEWS_SHOWN = 3;   // the rest wait behind a button
+
 function renderBlogPosts() {
   const container = document.getElementById('blogList');
   if (!container) return;
-  container.innerHTML = BLOG_POSTS.map(post => {
+  container.innerHTML = BLOG_POSTS.map((post, i) => {
     const d = new Date(post.date + 'T00:00:00');
     const date = d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
     const [c, ink] = NEWS_COLORS[post.category] || ['var(--terra)', 'var(--terra-ink)'];
     const links = (post.links || []).map(l =>
       `<a class="chip" style="--c:${c}" href="${l.url}" target="_blank" rel="noopener"><i class="${l.icon}" aria-hidden="true"></i> ${l.label}</a>`).join('');
     return `
-      <article class="diary-entry" style="--c:${c};--c-ink:${ink}">
+      <article class="diary-entry"${i < NEWS_SHOWN ? '' : ' hidden'} tabindex="-1" style="--c:${c};--c-ink:${ink}">
         <div class="diary-top">
           <time class="diary-date" datetime="${post.date}">${date}</time>
           <span class="diary-cat">${post.category}</span>
         </div>
         <h3>${post.title}</h3>
-        <p>${post.body}</p>
+        <p data-fold>${post.body}</p>
         ${links ? `<div class="chips">${links}</div>` : ''}
       </article>`;
   }).join('');
+  const more = document.getElementById('newsMore');
+  const older = [...container.children].slice(NEWS_SHOWN);
+  if (!more || !older.length) return;
+  more.hidden = false;
+  more.textContent = `older news (${older.length})`;
+  more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') !== 'true';
+    older.forEach(e => { e.hidden = !open; });
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'fewer news' : `older news (${older.length})`;
+    if (open) { updateFolds(); older[0].focus({ preventScroll: true }); }
+    else more.scrollIntoView({ block: 'center' });
+  });
+}
+
+// ==================== LONG TEXTS ON PHONES ====================
+// On a phone (see [data-fold] in the stylesheet) a long text shows its first
+// lines and a button for the rest; the button is there only if lines are cut.
+function updateFolds() {
+  document.querySelectorAll('[data-fold]').forEach(p => {
+    const open = p.classList.contains('unfolded');
+    const cut = !open && p.scrollHeight > p.clientHeight + 2;
+    let btn = p.nextElementSibling;
+    if (!btn || !btn.matches('.fold-btn')) {
+      if (!cut) return;
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fold-btn';
+      btn.textContent = 'read more';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        const now = p.classList.toggle('unfolded');
+        btn.textContent = now ? 'read less' : 'read more';
+        btn.setAttribute('aria-expanded', String(now));
+      });
+      p.after(btn);
+    }
+    btn.hidden = !open && !cut;
+  });
+}
+
+function initFolds() {
+  updateFolds();
+  window.addEventListener('resize', updateFolds);
+  if (document.fonts) document.fonts.ready.then(updateFolds);
 }
 
 // ==================== STAT BUBBLES ====================

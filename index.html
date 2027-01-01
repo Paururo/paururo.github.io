@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,400..700,100,1&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Caveat:wght@500..700&family=Pixelify+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=1eebba6612">
+  <link rel="stylesheet" href="css/style.css?v=719a6f30de">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,7 +53,7 @@
       "https://github.com/Paururo",
       "https://www.linkedin.com/in/paururo",
       "https://bsky.app/profile/paururo.bsky.social",
-      "https://twitter.com/paururo",
+      "https://x.com/paururo",
       "https://www.researchgate.net/profile/Paula-Ruiz-Rodriguez"
     ]
   }
@@ -137,7 +137,7 @@
             <li><a href="https://orcid.org/0000-0003-0727-5974" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
             <li><a href="https://bsky.app/profile/paururo.bsky.social" target="_blank" rel="noopener" title="Bluesky" aria-label="Bluesky"><i class="fab fa-bluesky" aria-hidden="true"></i></a></li>
             <li><a href="https://www.linkedin.com/in/paururo" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
-            <li><a href="https://twitter.com/paururo" target="_blank" rel="noopener" title="Twitter" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+            <li><a href="https://x.com/paururo" target="_blank" rel="noopener" title="X" aria-label="X, formerly Twitter"><i class="fab fa-x-twitter" aria-hidden="true"></i></a></li>
             <li><a href="https://www.researchgate.net/profile/Paula-Ruiz-Rodriguez" target="_blank" rel="noopener" title="ResearchGate" aria-label="ResearchGate"><i class="ai ai-researchgate" aria-hidden="true"></i></a></li>
           </ul>
         </div>
@@ -194,6 +194,11 @@
       </div>
     </section>
 
+    <!-- Washi-tape ticker between sections: pathogens from the papers, languages from the code -->
+    <div class="tape-ticker" id="dnaTicker" aria-hidden="true">
+      <div class="dna-ticker-track" id="tickerTrack"></div>
+    </div>
+
     <!-- ==================== RESEARCH ==================== -->
     <section id="research" class="sec" data-feature="research">
       <div class="wrap">
@@ -216,7 +221,7 @@
             <span class="card-px" data-sprite="bacillus" data-scale="2"></span>
             <svg class="card-doodle" viewBox="0 0 62 62" aria-hidden="true"><rect x="8" y="22" width="42" height="18" rx="9"/><path d="M50 31c4 0 5 5 9 5M8 31c-3 0-4-4-7-4"/><circle cx="20" cy="31" r="2"/><circle cx="29" cy="28" r="1.5"/><circle cx="38" cy="33" r="2"/></svg>
             <h3>Tuberculosis: lineages, resistance and hosts</h3>
-            <p>The <em>M. tuberculosis</em> complex is split into lineages that differ in where they circulate and which hosts they infect. I build tools that type lineages and resistance the same way across surveillance programmes, and I study how the match between strain and host changes the way macrophages respond to infection.</p>
+            <p data-fold>The <em>M. tuberculosis</em> complex is split into lineages that differ in where they circulate and which hosts they infect. I build tools that type lineages and resistance the same way across surveillance programmes, and I study how the match between strain and host changes the way macrophages respond to infection.</p>
             <div class="chips">
               <a class="chip" href="https://doi.org/10.3201/eid3211.261074" target="_blank" rel="noopener">Pathotypr, 2026</a>
               <a class="chip" href="https://doi.org/10.1099/mgen.0.001826" target="_blank" rel="noopener">Host compatibility, 2026</a>
@@ -227,7 +232,7 @@
             <span class="card-px" data-sprite="virus" data-scale="2"></span>
             <svg class="card-doodle" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="13"/><path d="M31 18v-7M31 51v-7M18 31h-7M51 31h-7M22 22l-5-5M45 45l-5-5M22 40l-5 5M45 17l-5 5"/><circle cx="31" cy="9" r="2.4"/><circle cx="31" cy="53" r="2.4"/><circle cx="9" cy="31" r="2.4"/><circle cx="53" cy="31" r="2.4"/></svg>
             <h3>SARS-CoV-2: evolution and surveillance</h3>
-            <p>From the first pandemic wave in Spain to Omicron, I have followed spike mutations that arise again and again and tested whether they matter. Lately I compare wastewater with clinical sequencing: hospital wastewater caught KP.3 about three months before routine clinical surveillance did.</p>
+            <p data-fold>From the first pandemic wave in Spain to Omicron, I have followed spike mutations that arise again and again and tested whether they matter. Lately I compare wastewater with clinical sequencing: hospital wastewater caught KP.3 about three months before routine clinical surveillance did.</p>
             <div class="chips">
               <a class="chip" href="https://doi.org/10.1128/mBio.02315-21" target="_blank" rel="noopener">mBio, 2021</a>
               <a class="chip" href="https://doi.org/10.1371/journal.ppat.1010631" target="_blank" rel="noopener">PLOS Pathogens, 2022</a>
@@ -238,7 +243,7 @@
             <span class="card-px" data-sprite="download" data-scale="2"></span>
             <svg class="card-doodle" viewBox="0 0 62 62" aria-hidden="true"><rect x="6" y="12" width="50" height="38" rx="5"/><path d="M15 25l8 6-8 6M28 38h14"/></svg>
             <h3>Open-source tools for pathogen genomics</h3>
-            <p>I write fast, low-memory command-line tools, mostly in Rust, and reproducible Nextflow and Snakemake pipelines. Six of them are on Bioconda, downloaded <span class="live-downloads" id="focusDownloads">about 7,000</span> times so far, and one R package is on CRAN.</p>
+            <p data-fold>I write fast, low-memory command-line tools, mostly in Rust, and reproducible Nextflow and Snakemake pipelines. Six of them are on Bioconda, downloaded <span class="live-downloads" id="focusDownloads">about 7,000</span> times so far, and one R package is on CRAN.</p>
             <div class="chips">
               <a class="chip" href="#tools">browse the tools</a>
               <a class="chip" href="https://github.com/PathoGenOmics-Lab" target="_blank" rel="noopener">PathoGenOmics-Lab</a>
@@ -248,7 +253,7 @@
             <span class="card-px" data-sprite="star" data-scale="2"></span>
             <svg class="card-doodle" viewBox="0 0 62 62" aria-hidden="true"><path d="M12 50 L40 12 L48 18 L20 56 Z M12 50 L10 58 L20 56 M36 18 L44 24"/><path d="M44 46 C 50 42 54 48 50 52 C 46 56 40 50 46 46"/></svg>
             <h3>Science, drawn</h3>
-            <p>I also illustrate: graphical abstracts, outreach pieces for the institute and the logo at the top of this page. A clear figure is often what makes a genomics result travel beyond the people who already work on it.</p>
+            <p data-fold>I also illustrate: graphical abstracts, outreach pieces for the institute and the logo at the top of this page. A clear figure is often what makes a genomics result travel beyond the people who already work on it.</p>
             <div class="chips">
               <a class="chip" href="#drawings">see the drawings</a>
             </div>
@@ -506,6 +511,7 @@
           <span class="sec-note">from the lab notebook</span>
         </header>
         <div class="diary" id="blogList"></div>
+        <button type="button" class="px-btn news-more" id="newsMore" aria-expanded="false" aria-controls="blogList" hidden>older news</button>
       </div>
     </section>
 
@@ -530,7 +536,7 @@
             <li><a href="https://orcid.org/0000-0003-0727-5974" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a></li>
             <li><a href="https://bsky.app/profile/paururo.bsky.social" target="_blank" rel="noopener"><i class="fab fa-bluesky" aria-hidden="true"></i> Bluesky</a></li>
             <li><a href="https://www.linkedin.com/in/paururo" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-            <li><a href="https://twitter.com/paururo" target="_blank" rel="noopener"><i class="fab fa-twitter" aria-hidden="true"></i> Twitter</a></li>
+            <li><a href="https://x.com/paururo" target="_blank" rel="noopener"><i class="fab fa-x-twitter" aria-hidden="true"></i> X</a></li>
             <li><a href="https://www.researchgate.net/profile/Paula-Ruiz-Rodriguez" target="_blank" rel="noopener"><i class="ai ai-researchgate" aria-hidden="true"></i> ResearchGate</a></li>
           </ul>
         </div>
@@ -542,7 +548,7 @@
   <footer class="footer">
     <a class="to-top" href="#about">back to the top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
     <span data-sprite="phage" data-scale="2" class="footer-sprite"></span>
-    <p>&copy; 2026 Paula Ruiz-Rodriguez &middot; PathoGenOmics Lab, I2SysBio (CSIC &amp; University of Valencia)</p>
+    <p>&copy; 2027 Paula Ruiz-Rodriguez &middot; PathoGenOmics Lab, I2SysBio (CSIC &amp; University of Valencia)</p>
   </footer>
 
   <!-- Polar, my lovebird -->
@@ -552,15 +558,10 @@
   <!-- The koi rise above the page for their shows -->
   <div class="pond-veil" id="pondVeil" aria-hidden="true"><p class="pond-caption" id="pondCaption"></p></div>
 
-  <!-- Washi-tape ticker: pathogens from the papers, languages from the code -->
-  <div class="tape-ticker" id="dnaTicker" aria-hidden="true">
-    <div class="dna-ticker-track" id="tickerTrack"></div>
-  </div>
-
-  <script src="js/content.js?v=dc74b726af"></script>
-  <script src="js/art.js?v=dbc807fa6e"></script>
+  <script src="js/content.js?v=155f589fd4"></script>
+  <script src="js/art.js?v=3b44cb6202"></script>
   <script src="js/play.js?v=d10fa5395d"></script>
-  <script src="js/polar.js?v=86f2d176c5"></script>
-  <script src="js/main.js?v=e39eee7876"></script>
+  <script src="js/polar.js?v=19654865aa"></script>
+  <script src="js/main.js?v=a697048055"></script>
 </body>
 </html>

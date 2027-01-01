@@ -25,7 +25,8 @@ Plain HTML, CSS and JavaScript: no build step, no framework.
 Open `js/content.js` and add one object to the matching list:
 
 - **A paper I led**: `SELECTED_WORK`. It also marks the paper as first or co-first author in the live list. Its building in Sagunt needs a stop in `SAGUNTO_STOPS` and a few blocks in `buildSagunto` in `js/city.js`.
-- **A news post**: `BLOG_POSTS` (newest first).
+- **A preprint I did not lead**: `OTHER_PREPRINTS`, with its server, which ORCID leaves out.
+- **A news post**: `BLOG_POSTS` (newest first). The page shows three; the rest wait behind a button.
 - **A tool**: `FEATURED_TOOLS`. Only public repositories; add `bioconda: '<package>'` to show its live download count. Its ticket in the tool city is built from this entry; a new building needs a stop in `CITY_STOPS` and a few blocks in `buildTools` in `js/city.js`.
 - **A career step**: `CAREER`. `end: null` means "until now".
 

@@ -141,7 +141,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  padding-bottom: 56px;
 }
 :root[data-theme="dark"] body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.95 0 0 0 0 0.85 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -920,6 +919,9 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
 .diary-entry h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.3; font-variation-settings: 'SOFT' 100, 'WONK' 1; margin-bottom: 8px; }
 .diary-entry p { font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 820px; }
 .diary-entry .chips { margin-top: 14px; }
+.diary-entry:focus { outline: none; }
+.news-more { margin: 22px 0 0 38px; }
+.fold-btn { display: none; padding: 6px 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--terra-ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ==================== CONTACT ==================== */
 .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: start; }
@@ -961,7 +963,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
 .to-top i { font-size: 13px; }
 
 .tape-ticker {
-  position: fixed; left: -12px; right: -12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 50; height: 32px; overflow: hidden;
+  position: relative; height: 32px; margin: 26px -12px 10px; overflow: hidden;
   display: flex; align-items: center; pointer-events: none; transform: rotate(-0.4deg);
   background: var(--tape); background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0 8px, transparent 8px 16px);
   box-shadow: 0 3px 8px -4px rgba(60, 40, 20, 0.35);
@@ -1131,8 +1133,9 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
 .polar-hit { position: absolute; left: 24%; top: 16%; width: 54%; height: 78%; border-radius: 45%; pointer-events: auto; }
 .polar.following .polar-hit { pointer-events: none; }
 .polar:focus-visible { outline: 2.5px dashed var(--terra-ink); outline-offset: -6px; border-radius: 14px; }
-.polar-sprite { display: block; width: 117px; height: 107px; background: url(assets/img/polar.png) 0 0 / 6084px 107px no-repeat; image-rendering: pixelated; }
+.polar-sprite { display: block; transition: opacity 0.25s; width: 117px; height: 107px; background: url(assets/img/polar.png) 0 0 / 6084px 107px no-repeat; image-rendering: pixelated; }
 /* visiting the plush bacillus on the ruler, above the top bar, out of the way of clicks */
+.polar.over-text .polar-sprite { opacity: 0.3; }
 .polar.up-front { z-index: 101; }
 .polar.up-front .polar-hit { pointer-events: none; }
 .polar.left .polar-sprite { transform: scaleX(-1); }
@@ -1311,6 +1314,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
   .notebook::before { display: none; }
   .entry { grid-template-columns: 1fr; gap: 8px; }
   .entry-year { position: static; width: auto; text-align: left; }
+  .entry .stamp { position: absolute; right: 0; top: 16px; }
   .stops > .stop { flex-basis: 100%; }
   .papers-track-wrap { flex-direction: column; align-items: stretch; gap: 6px; }
   .papers-track-wrap .track-label { text-align: left; }
@@ -1367,7 +1371,9 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
   .thing--keyboard { left: 56px; bottom: 50px; }
   .bench-shelf { top: 56px; width: 34%; right: 0; }
   .tape-ticker { display: none; }
-  body { padding-bottom: 0; }
+  /* long texts: the first lines, and a button for the rest (updateFolds in js/main.js) */
+  [data-fold]:not(.unfolded) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .fold-btn { display: inline-block; }
 }
 
 /* ==================== REDUCED MOTION ==================== */
@@ -1406,7 +1412,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
       "https://github.com/Paururo",
       "https://www.linkedin.com/in/paururo",
       "https://bsky.app/profile/paururo.bsky.social",
-      "https://twitter.com/paururo",
+      "https://x.com/paururo",
       "https://www.researchgate.net/profile/Paula-Ruiz-Rodriguez"
     ]
   }
@@ -1490,7 +1496,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
             <li><a href="https://orcid.org/0000-0003-0727-5974" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
             <li><a href="https://bsky.app/profile/paururo.bsky.social" target="_blank" rel="noopener" title="Bluesky" aria-label="Bluesky"><i class="fab fa-bluesky" aria-hidden="true"></i></a></li>
             <li><a href="https://www.linkedin.com/in/paururo" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
-            <li><a href="https://twitter.com/paururo" target="_blank" rel="noopener" title="Twitter" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+            <li><a href="https://x.com/paururo" target="_blank" rel="noopener" title="X" aria-label="X, formerly Twitter"><i class="fab fa-x-twitter" aria-hidden="true"></i></a></li>
             <li><a href="https://www.researchgate.net/profile/Paula-Ruiz-Rodriguez" target="_blank" rel="noopener" title="ResearchGate" aria-label="ResearchGate"><i class="ai ai-researchgate" aria-hidden="true"></i></a></li>
           </ul>
         </div>
@@ -1547,6 +1553,11 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
       </div>
     </section>
 
+    <!-- Washi-tape ticker between sections: pathogens from the papers, languages from the code -->
+    <div class="tape-ticker" id="dnaTicker" aria-hidden="true">
+      <div class="dna-ticker-track" id="tickerTrack"></div>
+    </div>
+
     <!-- ==================== RESEARCH ==================== -->
     <section id="research" class="sec" data-feature="research">
       <div class="wrap">
@@ -1569,7 +1580,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
             <span class="card-px" data-sprite="bacillus" data-scale="2"></span>
             <svg class="card-doodle" viewBox="0 0 62 62" aria-hidden="true"><rect x="8" y="22" width="42" height="18" rx="9"/><path d="M50 31c4 0 5 5 9 5M8 31c-3 0-4-4-7-4"/><circle cx="20" cy="31" r="2"/><circle cx="29" cy="28" r="1.5"/><circle cx="38" cy="33" r="2"/></svg>
             <h3>Tuberculosis: lineages, resistance and hosts</h3>
-            <p>The <em>M. tuberculosis</em> complex is split into lineages that differ in where they circulate and which hosts they infect. I build tools that type lineages and resistance the same way across surveillance programmes, and I study how the match between strain and host changes the way macrophages respond to infection.</p>
+            <p data-fold>The <em>M. tuberculosis</em> complex is split into lineages that differ in where they circulate and which hosts they infect. I build tools that type lineages and resistance the same way across surveillance programmes, and I study how the match between strain and host changes the way macrophages respond to infection.</p>
             <div class="chips">
               <a class="chip" href="https://doi.org/10.3201/eid3211.261074" target="_blank" rel="noopener">Pathotypr, 2026</a>
               <a class="chip" href="https://doi.org/10.1099/mgen.0.001826" target="_blank" rel="noopener">Host compatibility, 2026</a>
@@ -1580,7 +1591,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
             <span class="card-px" data-sprite="virus" data-scale="2"></span>
             <svg class="card-doodle" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="13"/><path d="M31 18v-7M31 51v-7M18 31h-7M51 31h-7M22 22l-5-5M45 45l-5-5M22 40l-5 5M45 17l-5 5"/><circle cx="31" cy="9" r="2.4"/><circle cx="31" cy="53" r="2.4"/><circle cx="9" cy="31" r="2.4"/><circle cx="53" cy="31" r="2.4"/></svg>
             <h3>SARS-CoV-2: evolution and surveillance</h3>
-            <p>From the first pandemic wave in Spain to Omicron, I have followed spike mutations that arise again and again and tested whether they matter. Lately I compare wastewater with clinical sequencing: hospital wastewater caught KP.3 about three months before routine clinical surveillance did.</p>
+            <p data-fold>From the first pandemic wave in Spain to Omicron, I have followed spike mutations that arise again and again and tested whether they matter. Lately I compare wastewater with clinical sequencing: hospital wastewater caught KP.3 about three months before routine clinical surveillance did.</p>
             <div class="chips">
               <a class="chip" href="https://doi.org/10.1128/mBio.02315-21" target="_blank" rel="noopener">mBio, 2021</a>
               <a class="chip" href="https://doi.org/10.1371/journal.ppat.1010631" target="_blank" rel="noopener">PLOS Pathogens, 2022</a>
@@ -1591,7 +1602,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
             <span class="card-px" data-sprite="download" data-scale="2"></span>
             <svg class="card-doodle" viewBox="0 0 62 62" aria-hidden="true"><rect x="6" y="12" width="50" height="38" rx="5"/><path d="M15 25l8 6-8 6M28 38h14"/></svg>
             <h3>Open-source tools for pathogen genomics</h3>
-            <p>I write fast, low-memory command-line tools, mostly in Rust, and reproducible Nextflow and Snakemake pipelines. Six of them are on Bioconda, downloaded <span class="live-downloads" id="focusDownloads">about 7,000</span> times so far, and one R package is on CRAN.</p>
+            <p data-fold>I write fast, low-memory command-line tools, mostly in Rust, and reproducible Nextflow and Snakemake pipelines. Six of them are on Bioconda, downloaded <span class="live-downloads" id="focusDownloads">about 7,000</span> times so far, and one R package is on CRAN.</p>
             <div class="chips">
               <a class="chip" href="#tools">browse the tools</a>
               <a class="chip" href="https://github.com/PathoGenOmics-Lab" target="_blank" rel="noopener">PathoGenOmics-Lab</a>
@@ -1601,7 +1612,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
             <span class="card-px" data-sprite="star" data-scale="2"></span>
             <svg class="card-doodle" viewBox="0 0 62 62" aria-hidden="true"><path d="M12 50 L40 12 L48 18 L20 56 Z M12 50 L10 58 L20 56 M36 18 L44 24"/><path d="M44 46 C 50 42 54 48 50 52 C 46 56 40 50 46 46"/></svg>
             <h3>Science, drawn</h3>
-            <p>I also illustrate: graphical abstracts, outreach pieces for the institute and the logo at the top of this page. A clear figure is often what makes a genomics result travel beyond the people who already work on it.</p>
+            <p data-fold>I also illustrate: graphical abstracts, outreach pieces for the institute and the logo at the top of this page. A clear figure is often what makes a genomics result travel beyond the people who already work on it.</p>
             <div class="chips">
               <a class="chip" href="#drawings">see the drawings</a>
             </div>
@@ -1859,6 +1870,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
           <span class="sec-note">from the lab notebook</span>
         </header>
         <div class="diary" id="blogList"></div>
+        <button type="button" class="px-btn news-more" id="newsMore" aria-expanded="false" aria-controls="blogList" hidden>older news</button>
       </div>
     </section>
 
@@ -1883,7 +1895,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
             <li><a href="https://orcid.org/0000-0003-0727-5974" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i> ORCID</a></li>
             <li><a href="https://bsky.app/profile/paururo.bsky.social" target="_blank" rel="noopener"><i class="fab fa-bluesky" aria-hidden="true"></i> Bluesky</a></li>
             <li><a href="https://www.linkedin.com/in/paururo" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-            <li><a href="https://twitter.com/paururo" target="_blank" rel="noopener"><i class="fab fa-twitter" aria-hidden="true"></i> Twitter</a></li>
+            <li><a href="https://x.com/paururo" target="_blank" rel="noopener"><i class="fab fa-x-twitter" aria-hidden="true"></i> X</a></li>
             <li><a href="https://www.researchgate.net/profile/Paula-Ruiz-Rodriguez" target="_blank" rel="noopener"><i class="ai ai-researchgate" aria-hidden="true"></i> ResearchGate</a></li>
           </ul>
         </div>
@@ -1895,7 +1907,7 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
   <footer class="footer">
     <a class="to-top" href="#about">back to the top <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
     <span data-sprite="phage" data-scale="2" class="footer-sprite"></span>
-    <p>&copy; 2026 Paula Ruiz-Rodriguez &middot; PathoGenOmics Lab, I2SysBio (CSIC &amp; University of Valencia)</p>
+    <p>&copy; 2027 Paula Ruiz-Rodriguez &middot; PathoGenOmics Lab, I2SysBio (CSIC &amp; University of Valencia)</p>
   </footer>
 
   <!-- Polar, my lovebird -->
@@ -1904,11 +1916,6 @@ mark.hl { color: inherit; padding: 0 0.15em; -webkit-box-decoration-break: clone
 
   <!-- The koi rise above the page for their shows -->
   <div class="pond-veil" id="pondVeil" aria-hidden="true"><p class="pond-caption" id="pondCaption"></p></div>
-
-  <!-- Washi-tape ticker: pathogens from the papers, languages from the code -->
-  <div class="tape-ticker" id="dnaTicker" aria-hidden="true">
-    <div class="dna-ticker-track" id="tickerTrack"></div>
-  </div>
 
   <script>
 // ============================================================
@@ -1978,6 +1985,12 @@ const SELECTED_WORK = [
   },
 ];
 
+// ---------- Preprints I signed but did not lead ----------
+// ORCID leaves out the server of a preprint; this names it in the live list.
+const OTHER_PREPRINTS = {
+  '10.64898/2026.12.22.776043': 'bioRxiv',
+};
+
 // ---------- Tools ----------
 // Public repositories only: a private one would link to a 404.
 const FEATURED_TOOLS = [
@@ -2025,6 +2038,15 @@ const FEATURED_TOOLS = [
 
 // ---------- News ----------
 const BLOG_POSTS = [
+  {
+    date: '2026-12-24',
+    category: 'Preprint',
+    title: 'How predictable was the early evolution of the SARS-CoV-2 spike?',
+    body: 'A new bioRxiv preprint I took part in, with M. Carmen Marqués as first author, compares 15 spike variants from before Omicron, five of them reconstructed intermediates, across 19 traits: ACE2 binding, stability, viral spread, syncytium formation, serum neutralisation and relative fitness. The traits changed together in five modules and followed the lineage they belonged to, but shared ancestry alone predicted them only weakly.',
+    links: [
+      { url: 'https://doi.org/10.64898/2026.12.22.776043', label: 'Read on bioRxiv', icon: 'fas fa-file-alt' },
+    ],
+  },
   {
     date: '2026-10-18',
     category: 'Paper',
@@ -2080,7 +2102,7 @@ const CAREER = [
   { type: 'edu', start: 2019.7, end: 2021.5, date: '2019 – 2021', short: 'MSc Bioinformatics', title: 'MSc in Bioinformatics', place: 'University of Valencia', detail: 'Genomics, phylogenetics and computational biology' },
   { type: 'exp', start: 2020.85, end: 2021.45, date: 'Nov 2020 – Jun 2021', short: 'Technician, UV', title: 'Research Technician', place: 'University of Valencia, I2SysBio', detail: 'Bioinformatics analysis of pathogen genomes' },
   { type: 'exp', start: 2021.5, end: null, date: 'Jul 2021 – now', short: 'Technician, CSIC', title: 'Research Technician', place: 'CSIC, I2SysBio (PathoGenOmics Lab)', detail: 'Genomic surveillance, pipelines and open-source tools' },
-  { type: 'edu', start: 2022.0, end: null, date: '2022 – 2026', short: 'PhD', title: 'PhD in Biodiversity & Evolutionary Biology', place: 'University of Valencia', detail: 'Thesis on the evolutionary genomics of M. tuberculosis and SARS-CoV-2 diversity' },
+  { type: 'edu', start: 2022.0, end: null, date: '2022 – now', short: 'PhD', title: 'PhD in Biodiversity & Evolutionary Biology', place: 'University of Valencia', detail: 'Thesis on the evolutionary genomics of M. tuberculosis and SARS-CoV-2 diversity' },
 ];
 
 // ---------- Helices (drag to spin, click a node) ----------
@@ -2110,7 +2132,7 @@ const HELICES = [
   {
     canvasId: 'dnaEducationExp',
     strandA: [
-      { label: 'PhD', title: 'PhD in Biodiversity & Evolutionary Biology', year: '2022 – 2026', detail: 'University of Valencia' },
+      { label: 'PhD', title: 'PhD in Biodiversity & Evolutionary Biology', year: '2022 – Present', detail: 'University of Valencia' },
       { label: 'MSc', title: 'MSc in Bioinformatics', year: '2019 – 2021', detail: 'University of Valencia' },
       { label: 'BSc', title: 'BSc in Biology', year: '2015 – 2019', detail: 'University of Valencia' },
       { label: 'Thesis', title: 'PhD thesis', detail: 'Evolutionary genomics of pathogen diversity in Mycobacterium tuberculosis and SARS-CoV-2' },
@@ -2372,6 +2394,34 @@ function koiHalfWidth(s) {
   }
   return KOI_PROFILE[KOI_PROFILE.length - 1][1];
 }
+
+// Where the text on screen is, line by line, in window pixels: the koi fade
+// behind it and Polar neither sits on it nor flies over it at full colour.
+// Looked up again at most five times a second.
+const textOnScreen = { at: -1e9, boxes: [] };
+function textBoxes() {
+  const t = performance.now();
+  if (t - textOnScreen.at < 200) return textOnScreen.boxes;
+  textOnScreen.at = t;
+  const boxes = textOnScreen.boxes = [];
+  const range = document.createRange();
+  document.querySelectorAll('main > section').forEach(sec => {
+    const s = sec.getBoundingClientRect();
+    if (s.bottom < 0 || s.top > innerHeight) return;
+    const walk = document.createTreeWalker(sec, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.nodeType === 1
+        ? (n.matches('[hidden], [aria-hidden="true"], #bench, .city, svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP)
+        : (n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP)),
+    });
+    while (walk.nextNode()) {
+      range.selectNodeContents(walk.currentNode);
+      for (const r of range.getClientRects()) if (r.width && r.bottom > 0 && r.top < innerHeight) boxes.push(r);
+    }
+  });
+  return boxes;
+}
+const overText = (left, top, right, bottom) => textBoxes().some(r => r.left < right && r.right > left && r.top < bottom && r.bottom > top);
+const BEHIND_TEXT = 0.3;                     // how much of a koi, or of a base, is left behind text
 
 function initKoiPond() {
   const canvas = document.getElementById('bioCanvas');
@@ -2933,6 +2983,13 @@ function initKoiPond() {
   }
   const dot = (x, y) => ctx.fillRect(Math.round(x / ap) * P, Math.round(y / ap) * P, P, P);
 
+  // fade a koi or a base in and out as it goes behind text; with motion off, at once
+  function fadeBehindText(o, left, top, right, bottom) {
+    const want = overText(left, top, right, bottom) ? BEHIND_TEXT : 1;
+    o.dim = o.dim === undefined || animSpeed === 0 ? want : o.dim + (want - o.dim) * 0.12;
+    return o.dim;
+  }
+
   function draw() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -2948,7 +3005,12 @@ function initKoiPond() {
     // in a show the farther koi go first, so the nearer ones swim over them
     const order = show ? koi.slice().sort((a, b) => (a.depth || 0) - (b.depth || 0)) : koi;
     order.forEach(q => {
-      ctx.globalAlpha = (show || q.extra ? pal.stage : pal.body) * q.alpha;
+      let dim = 1;
+      if (!show && !q.extra) {
+        const xs = q.joints.map(j => j.x), ys = q.joints.map(j => j.y);
+        dim = fadeBehindText(q, Math.min(...xs) - 6, Math.min(...ys) - 6, Math.max(...xs) + 6, Math.max(...ys) + 6);
+      }
+      ctx.globalAlpha = (show || q.extra ? pal.stage : pal.body) * q.alpha * dim;
       if (pal.dark) { ctx.shadowColor = pal.colors[q.base].hex; ctx.shadowBlur = 6 * dpr; }
       ctx.drawImage(q.cv, q.ox * P, q.oy * P, q.B * P, q.B * P);
     });
@@ -2956,7 +3018,7 @@ function initKoiPond() {
     // the bases floating on the water, bobbing; eaten ones shrink into a mouth
     food.forEach(p => {
       const fade = Math.min(1, p.age / 15, (2400 - p.age) / 120);
-      ctx.globalAlpha = pal.food * fade;
+      ctx.globalAlpha = pal.food * fade * (show ? 1 : fadeBehindText(p, p.x - 6, p.y - 8, p.x + 6, p.y + 8));
       const gx = Math.round(p.x / ap), gy = Math.round(p.y / ap + Math.sin(p.age * 0.05 + p.seed) * 0.6);
       if (p.eat > 0.45) {
         ctx.fillStyle = cssVar('--' + KOI_TOKEN[p.base] + '-ink');
@@ -4576,15 +4638,25 @@ function initPolar() {
   });
   const covers = (e, box, controls) => controls.some(({ c, r }) => !c.contains(e)
     && r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top);
+  // nor in front of something to read: all of him counts here, tail and all
+  const coversText = (pt) => overText(pt.x + (0.06 * POLAR_CELL[0] - POLAR_FEET[0]) * S, pt.y + (0.1 * POLAR_CELL[1] - POLAR_FEET[1]) * S,
+    pt.x + (0.94 * POLAR_CELL[0] - POLAR_FEET[0]) * S, pt.y - 4);
+  // the places along a surface he tries, after the one it is best for
+  const ALONG = [0.96, 0.84, 0.68, 0.5, 0.32, 0.16, 0.04];
   function candidates() {
     const out = [];
     const controls = controlsInView();
     POLAR_PERCHES.forEach(([sel, ax, dy]) => document.querySelectorAll(sel).forEach(e => {
       if (e.closest('[hidden]')) return;
-      const p = spotOn(e, ax, dy, e.matches('.bench-desk') ? { desk: true, tilt: 0 } : {});
-      if (!p) return;
-      const pt = perchPoint(p);
-      if (inView(pt) && (e.closest('#bench') || !covers(e, hitBox(pt), controls))) out.push(p);
+      const r = e.getBoundingClientRect();
+      if (r.top > innerHeight || r.bottom < 0) return;
+      const onBench = e.closest('#bench');
+      for (const a of onBench ? [ax] : [ax, ...ALONG]) {
+        const p = spotOn(e, a, dy, e.matches('.bench-desk') ? { desk: true, tilt: 0 } : {});
+        if (!p) return;
+        const pt = perchPoint(p);
+        if (inView(pt) && (onBench || (!covers(e, hitBox(pt), controls) && !coversText(pt)))) { out.push(p); return; }
+      }
     }));
     return out;
   }
@@ -4612,7 +4684,17 @@ function initPolar() {
     const track = document.querySelector('.ruler-track');
     if (!track) return null;
     const r = track.getBoundingClientRect();
-    return spotOn(track, Math.min(0.95, Math.max(0.05, (st.x - r.left) / r.width)), track.offsetHeight - 1, { anywhere: true, ruler: true, tilt: 0 });
+    const want = Math.min(0.95, Math.max(0.05, (st.x - r.left) / r.width));
+    const spot = (ax) => spotOn(track, ax, track.offsetHeight - 1, { anywhere: true, ruler: true, tilt: 0 });
+    // the nearest place along it where he does not stand before a word of the menu
+    const words = [...document.querySelectorAll('.topbar .brand, .nav-link, .nav-controls > *')].map(w => w.getBoundingClientRect()).filter(w => w.width);
+    const half = POLAR_HALF * 1.6 * S * rulerScale(), tall = 0.8 * POLAR_CELL[1] * S * rulerScale();
+    const free = Array.from({ length: 46 }, (_, i) => 0.05 + i * 0.02).sort((a, b) => Math.abs(a - want) - Math.abs(b - want)).map(spot).find(p => {
+      if (!p) return false;
+      const pt = perchPoint(p);
+      return !words.some(w => w.left < pt.x + half && w.right > pt.x - half && w.bottom > pt.y - tall && w.top < pt.y);
+    });
+    return free || spot(want);
   }
   // his friend the plush bacillus, on the ruler: he lands just beside it
   function friendPerch() {
@@ -5165,7 +5247,7 @@ function initPolar() {
       st.x = tx; st.y = ty;
       if (st.follow > t) { st.mode = 'perch'; st.vx = st.vy = 0; st.queue = [{ f: 'hopSquash', ms: 100 }, { f: 'idle1', ms: 400 }]; st.step = null; st.stepUntil = 0; return; }
       // the page moved while he flew: a spot now in the way of a click is no spot
-      if (target && !target.point && !target.el.closest('#bench') && covers(target.el, hitBox({ x: st.x, y: st.y }), controlsInView())) { st.perch = nextPerch(); return; }
+      if (target && !target.point && !target.el.closest('#bench') && (covers(target.el, hitBox({ x: st.x, y: st.y }), controlsInView()) || (!target.ruler && coversText(st)))) { st.perch = nextPerch(); return; }
       if (target) { st.k = target.ruler ? rulerScale() : 1; land(t); }
     }
   }
@@ -5211,7 +5293,7 @@ function initPolar() {
         // under him: he would be in the way of a click, so he moves on at once
         if (!home && !bowl && !st.perch.ruler && !st.perch.shoulder && !st.perch.el.closest('#bench') && ts > (st.coverAt || 0)) {
           st.coverAt = ts + 250;
-          if (k > 0 && !st.hold && covers(st.perch.el, hitBox(p), controlsInView())) { takeOff(); place(); return; }
+          if (k > 0 && !st.hold && (covers(st.perch.el, hitBox(p), controlsInView()) || coversText(p))) { takeOff(); place(); return; }
         }
         if (k > 0 && !st.hold && ((!home && !bowl && !inView(p, st.perch.anywhere)) || (ts > st.leaveAt && ts > st.stepUntil))) takeOff();
         else if (k > 0) runQueue(ts, dt);
@@ -5219,6 +5301,8 @@ function initPolar() {
     } else if (k > 0) {
       flyStep(dt, k, ts);
     }
+    // on his way over something to read, he lets it show through
+    el.classList.toggle('over-text', st.mode === 'fly' && st.follow <= ts && st.zoom <= ts && coversText(st));
     place();
   }
 
@@ -5418,7 +5502,7 @@ function animateNumber(elementId, target, format = n => n.toLocaleString('en-US'
 // the ones after it, Polar among them
 const PAGE_PARTS = [
   'injectSvgDefs', 'fillSprites', 'renderSelectedWork', 'renderFeaturedTools',
-  'renderBlogPosts', 'renderCareerChromosome', 'renderTopicTree',
+  'renderBlogPosts', 'initFolds', 'renderCareerChromosome', 'renderTopicTree',
   'initNavigation', 'initDarkMode', 'initSpeedControl', 'initExpandableCards',
   'initKoiPond', 'initPondControls', 'initBench', 'initLetterCup',
   'initCoconut', 'initPolar', 'initHelices', 'initGenomeRuler', 'scatterBugs',
@@ -5684,13 +5768,16 @@ function initExpandableCards() {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(open ? 'Expand' : 'Collapse', open ? 'Collapse' : 'Expand'));
     });
+    // on a phone the education helix starts folded: the career stops above say the same
+    if (card.querySelector('#dnaEducationExp') && window.matchMedia('(max-width: 640px)').matches) btn.click();
   });
 }
 
 // ==================== SELECTED WORK ====================
 const PUB_ROLES = Object.fromEntries(SELECTED_WORK.map(w => [w.doi.toLowerCase(), w.role]));
 const PUB_PATHOGEN = Object.fromEntries(SELECTED_WORK.map(w => [w.doi.toLowerCase(), w.pathogen]));
-const PREPRINT_SERVERS = Object.fromEntries(SELECTED_WORK.filter(w => w.server).map(w => [w.doi.toLowerCase(), w.server]));
+const PREPRINT_SERVERS = Object.fromEntries([...Object.entries(OTHER_PREPRINTS), ...SELECTED_WORK.filter(w => w.server).map(w => [w.doi, w.server])]
+  .map(([doi, server]) => [doi.toLowerCase(), server]));
 const pubRole = (doi) => (doi ? PUB_ROLES[doi.toLowerCase()] || null : null);
 const preprintServer = (doi) => (doi && PREPRINT_SERVERS[doi.toLowerCase()]) || '';
 
@@ -5709,7 +5796,7 @@ function renderSelectedWork() {
         <div>
           <p class="entry-venue">${w.venue}</p>
           <h4>${w.title}</h4>
-          <p class="entry-summary">${w.summary}</p>
+          <p class="entry-summary" data-fold>${w.summary}</p>
           <div class="chips">${links}</div>
         </div>
         <span class="stamp">${w.role}</span>
@@ -5809,26 +5896,73 @@ async function fetchToolDownloads() {
 // ==================== NEWS ====================
 const NEWS_COLORS = { Paper: ['var(--sage)', 'var(--sage-ink)'], Preprint: ['var(--blue)', 'var(--blue-ink)'], Update: ['var(--ochre)', 'var(--ochre-ink)'] };
 
+const NEWS_SHOWN = 3;   // the rest wait behind a button
+
 function renderBlogPosts() {
   const container = document.getElementById('blogList');
   if (!container) return;
-  container.innerHTML = BLOG_POSTS.map(post => {
+  container.innerHTML = BLOG_POSTS.map((post, i) => {
     const d = new Date(post.date + 'T00:00:00');
     const date = d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
     const [c, ink] = NEWS_COLORS[post.category] || ['var(--terra)', 'var(--terra-ink)'];
     const links = (post.links || []).map(l =>
       `<a class="chip" style="--c:${c}" href="${l.url}" target="_blank" rel="noopener"><i class="${l.icon}" aria-hidden="true"></i> ${l.label}</a>`).join('');
     return `
-      <article class="diary-entry" style="--c:${c};--c-ink:${ink}">
+      <article class="diary-entry"${i < NEWS_SHOWN ? '' : ' hidden'} tabindex="-1" style="--c:${c};--c-ink:${ink}">
         <div class="diary-top">
           <time class="diary-date" datetime="${post.date}">${date}</time>
           <span class="diary-cat">${post.category}</span>
         </div>
         <h3>${post.title}</h3>
-        <p>${post.body}</p>
+        <p data-fold>${post.body}</p>
         ${links ? `<div class="chips">${links}</div>` : ''}
       </article>`;
   }).join('');
+  const more = document.getElementById('newsMore');
+  const older = [...container.children].slice(NEWS_SHOWN);
+  if (!more || !older.length) return;
+  more.hidden = false;
+  more.textContent = `older news (${older.length})`;
+  more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') !== 'true';
+    older.forEach(e => { e.hidden = !open; });
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'fewer news' : `older news (${older.length})`;
+    if (open) { updateFolds(); older[0].focus({ preventScroll: true }); }
+    else more.scrollIntoView({ block: 'center' });
+  });
+}
+
+// ==================== LONG TEXTS ON PHONES ====================
+// On a phone (see [data-fold] in the stylesheet) a long text shows its first
+// lines and a button for the rest; the button is there only if lines are cut.
+function updateFolds() {
+  document.querySelectorAll('[data-fold]').forEach(p => {
+    const open = p.classList.contains('unfolded');
+    const cut = !open && p.scrollHeight > p.clientHeight + 2;
+    let btn = p.nextElementSibling;
+    if (!btn || !btn.matches('.fold-btn')) {
+      if (!cut) return;
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fold-btn';
+      btn.textContent = 'read more';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        const now = p.classList.toggle('unfolded');
+        btn.textContent = now ? 'read less' : 'read more';
+        btn.setAttribute('aria-expanded', String(now));
+      });
+      p.after(btn);
+    }
+    btn.hidden = !open && !cut;
+  });
+}
+
+function initFolds() {
+  updateFolds();
+  window.addEventListener('resize', updateFolds);
+  if (document.fonts) document.fonts.ready.then(updateFolds);
 }
 
 // ==================== STAT BUBBLES ====================
