@@ -292,15 +292,25 @@ function initPolar() {
   });
   const covers = (e, box, controls) => controls.some(({ c, r }) => !c.contains(e)
     && r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top);
+  // nor in front of something to read: all of him counts here, tail and all
+  const coversText = (pt) => overText(pt.x + (0.06 * POLAR_CELL[0] - POLAR_FEET[0]) * S, pt.y + (0.1 * POLAR_CELL[1] - POLAR_FEET[1]) * S,
+    pt.x + (0.94 * POLAR_CELL[0] - POLAR_FEET[0]) * S, pt.y - 4);
+  // the places along a surface he tries, after the one it is best for
+  const ALONG = [0.96, 0.84, 0.68, 0.5, 0.32, 0.16, 0.04];
   function candidates() {
     const out = [];
     const controls = controlsInView();
     POLAR_PERCHES.forEach(([sel, ax, dy]) => document.querySelectorAll(sel).forEach(e => {
       if (e.closest('[hidden]')) return;
-      const p = spotOn(e, ax, dy, e.matches('.bench-desk') ? { desk: true, tilt: 0 } : {});
-      if (!p) return;
-      const pt = perchPoint(p);
-      if (inView(pt) && (e.closest('#bench') || !covers(e, hitBox(pt), controls))) out.push(p);
+      const r = e.getBoundingClientRect();
+      if (r.top > innerHeight || r.bottom < 0) return;
+      const onBench = e.closest('#bench');
+      for (const a of onBench ? [ax] : [ax, ...ALONG]) {
+        const p = spotOn(e, a, dy, e.matches('.bench-desk') ? { desk: true, tilt: 0 } : {});
+        if (!p) return;
+        const pt = perchPoint(p);
+        if (inView(pt) && (onBench || (!covers(e, hitBox(pt), controls) && !coversText(pt)))) { out.push(p); return; }
+      }
     }));
     return out;
   }
@@ -328,7 +338,17 @@ function initPolar() {
     const track = document.querySelector('.ruler-track');
     if (!track) return null;
     const r = track.getBoundingClientRect();
-    return spotOn(track, Math.min(0.95, Math.max(0.05, (st.x - r.left) / r.width)), track.offsetHeight - 1, { anywhere: true, ruler: true, tilt: 0 });
+    const want = Math.min(0.95, Math.max(0.05, (st.x - r.left) / r.width));
+    const spot = (ax) => spotOn(track, ax, track.offsetHeight - 1, { anywhere: true, ruler: true, tilt: 0 });
+    // the nearest place along it where he does not stand before a word of the menu
+    const words = [...document.querySelectorAll('.topbar .brand, .nav-link, .nav-controls > *')].map(w => w.getBoundingClientRect()).filter(w => w.width);
+    const half = POLAR_HALF * 1.6 * S * rulerScale(), tall = 0.8 * POLAR_CELL[1] * S * rulerScale();
+    const free = Array.from({ length: 46 }, (_, i) => 0.05 + i * 0.02).sort((a, b) => Math.abs(a - want) - Math.abs(b - want)).map(spot).find(p => {
+      if (!p) return false;
+      const pt = perchPoint(p);
+      return !words.some(w => w.left < pt.x + half && w.right > pt.x - half && w.bottom > pt.y - tall && w.top < pt.y);
+    });
+    return free || spot(want);
   }
   // his friend the plush bacillus, on the ruler: he lands just beside it
   function friendPerch() {
@@ -881,7 +901,7 @@ function initPolar() {
       st.x = tx; st.y = ty;
       if (st.follow > t) { st.mode = 'perch'; st.vx = st.vy = 0; st.queue = [{ f: 'hopSquash', ms: 100 }, { f: 'idle1', ms: 400 }]; st.step = null; st.stepUntil = 0; return; }
       // the page moved while he flew: a spot now in the way of a click is no spot
-      if (target && !target.point && !target.el.closest('#bench') && covers(target.el, hitBox({ x: st.x, y: st.y }), controlsInView())) { st.perch = nextPerch(); return; }
+      if (target && !target.point && !target.el.closest('#bench') && (covers(target.el, hitBox({ x: st.x, y: st.y }), controlsInView()) || (!target.ruler && coversText(st)))) { st.perch = nextPerch(); return; }
       if (target) { st.k = target.ruler ? rulerScale() : 1; land(t); }
     }
   }
@@ -927,7 +947,7 @@ function initPolar() {
         // under him: he would be in the way of a click, so he moves on at once
         if (!home && !bowl && !st.perch.ruler && !st.perch.shoulder && !st.perch.el.closest('#bench') && ts > (st.coverAt || 0)) {
           st.coverAt = ts + 250;
-          if (k > 0 && !st.hold && covers(st.perch.el, hitBox(p), controlsInView())) { takeOff(); place(); return; }
+          if (k > 0 && !st.hold && (covers(st.perch.el, hitBox(p), controlsInView()) || coversText(p))) { takeOff(); place(); return; }
         }
         if (k > 0 && !st.hold && ((!home && !bowl && !inView(p, st.perch.anywhere)) || (ts > st.leaveAt && ts > st.stepUntil))) takeOff();
         else if (k > 0) runQueue(ts, dt);
@@ -935,6 +955,8 @@ function initPolar() {
     } else if (k > 0) {
       flyStep(dt, k, ts);
     }
+    // on his way over something to read, he lets it show through
+    el.classList.toggle('over-text', st.mode === 'fly' && st.follow <= ts && st.zoom <= ts && coversText(st));
     place();
   }
 
