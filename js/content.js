@@ -71,6 +71,32 @@ const OTHER_PREPRINTS = {
   '10.64898/2026.12.22.776043': 'bioRxiv',
 };
 
+// ---------- Covers of the library ----------
+// The drawing on the cover of each paper, by DOI in lower case. The names are
+// the ones in ART, in js/covers.js; a paper that is not here gets a virus,
+// bacilli or a network, whichever suits its topic. To use a picture instead,
+// write { image: 'assets/img/covers/name.webp' }, only with permission from
+// the journal: most covers belong to the publisher.
+const BOOK_COVERS = {
+  '10.64898/2026.12.22.776043': { art: 'paths' },
+  '10.1099/mgen.0.001826': { art: 'macrophage' },
+  '10.1016/j.jenvman.2026.130797': { art: 'sprinkler' },
+  '10.64898/2026.03.31.26346553': { art: 'wastewater' },
+  '10.3201/eid3211.261074': { art: 'roundtree' },
+  '10.1093/ve/veaf015': { art: 'deletion' },
+  '10.1016/j.meegid.2024.105625': { art: 'relatives' },
+  '10.1093/ve/veae018': { art: 'viper' },
+  '10.3389/fmicb.2022.982679': { art: 'colony' },
+  '10.1371/journal.ppat.1010631': { art: 'trimer' },
+  '10.3390/biom12030376': { art: 'network' },
+  '10.1016/j.cmi.2021.10.021': { art: 'relapse' },
+  '10.1128/mbio.02315-21': { art: 'stalk' },
+  '10.1038/s41588-021-00936-6': { art: 'firstwave' },
+  '10.1038/s41586-021-03677-y': { art: 'summer' },
+  '10.1099/mgen.0.000477': { art: 'newbranch' },
+  '10.2807/1560-7917.es.2020.25.32.2001410': { art: 'clades' },
+};
+
 // ---------- Tools ----------
 // Public repositories only: a private one would link to a 404.
 const FEATURED_TOOLS = [
