@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,1;1,9..144,400..700,100,1&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Caveat:wght@500..700&family=Pixelify+Sans:wght@400..600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=719a6f30de">
+  <link rel="stylesheet" href="css/style.css?v=3f4cb8284e">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -354,6 +354,16 @@
           <p>fetching publications from ORCID...</p>
         </div>
 
+        <!-- the same papers as magazines on a shelf: take one, open it, read it -->
+        <div class="lib" id="library" hidden>
+          <div class="lib-head">
+            <h3>The library</h3>
+            <p class="lib-note">take one off the shelf and open it</p>
+          </div>
+          <ul class="lib-shelf" id="libShelf"></ul>
+          <p class="lib-label" id="libLabel" aria-hidden="true">a red ribbon means the whole paper is inside</p>
+        </div>
+
         <div class="pub-layout" id="pubLayout" hidden>
           <!-- the papers as a departures board: one row each, a press opens it -->
           <div class="pub-board">
@@ -558,10 +568,13 @@
   <!-- The koi rise above the page for their shows -->
   <div class="pond-veil" id="pondVeil" aria-hidden="true"><p class="pond-caption" id="pondCaption"></p></div>
 
-  <script src="js/content.js?v=155f589fd4"></script>
+  <script src="js/content.js?v=4ed19ef8fe"></script>
   <script src="js/art.js?v=3b44cb6202"></script>
   <script src="js/play.js?v=d10fa5395d"></script>
   <script src="js/polar.js?v=19654865aa"></script>
-  <script src="js/main.js?v=a697048055"></script>
+  <script src="js/covers.js?v=8980231f3b"></script>
+  <script src="js/cite.js?v=67ef786f65"></script>
+  <script src="js/library.js?v=ca446f32db"></script>
+  <script src="js/main.js?v=eddd5cdbcc"></script>
 </body>
 </html>

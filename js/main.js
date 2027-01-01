@@ -68,6 +68,7 @@ const PAGE_PARTS = [
   'initCoconut', 'initPolar', 'initHelices', 'initGenomeRuler', 'scatterBugs',
   'initStatBubbles', 'initPubFilters', 'fetchPublications', 'fetchGitHubRepos',
   'initToolCity', 'initBusLink', 'fetchToolDownloads',
+  'initLibrary',
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -684,6 +685,7 @@ function applyPubFilters() {
     tab.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   updatePubStatus(visible);
+  if (window.filterShelf) filterShelf();
   updateTrack();
 }
 
@@ -750,7 +752,7 @@ function initPubFilters() {
   // a press on a row opens it: the whole title, who led it, the DOI
   const list = document.getElementById('pubList');
   const flip = li => { const open = !li.classList.contains('open'); li.classList.toggle('open', open); li.setAttribute('aria-expanded', open ? 'true' : 'false'); };
-  list?.addEventListener('click', e => { if (e.target.closest('a')) return; const li = e.target.closest('.pub-item'); if (li) flip(li); });
+  list?.addEventListener('click', e => { if (e.target.closest('a, button')) return; const li = e.target.closest('.pub-item'); if (li) flip(li); });
   list?.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('pub-item')) { e.preventDefault(); flip(e.target); }
   });
@@ -874,6 +876,7 @@ function renderPublications(pubs, citations) {
             ${badges ? `<span class="pub-badges">${badges}</span>` : ''}
             ${venue ? `<span class="pub-venue">${venue}</span>` : ''}
             ${pub.doi ? `<a href="https://doi.org/${pub.doi}" target="_blank" rel="noopener" class="btn-doi"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> DOI</a>` : ''}
+            <button type="button" class="btn-doi btn-book" data-book="${i}"><i class="fas fa-book-open" aria-hidden="true"></i> open it</button>
           </div>
         </div>
         <span class="pub-journal">${venue}</span>
@@ -884,6 +887,7 @@ function renderPublications(pubs, citations) {
 
   document.getElementById('pubLoading').hidden = true;
   document.getElementById('pubLayout').hidden = false;
+  if (window.stockLibrary) stockLibrary(pubs);
   renderPapersTrack();
   applyPubFilters();
   if (citations) setCitationTotal(Object.values(citations).reduce((s, c) => s + (c || 0), 0));
